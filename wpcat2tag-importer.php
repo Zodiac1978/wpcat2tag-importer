@@ -22,7 +22,7 @@ if ( ! defined( 'WP_LOAD_IMPORTERS' ) ) {
 	return;
 }
 
-// Load Importer API
+// Load Importer API.
 require_once ABSPATH . 'wp-admin/includes/import.php';
 
 if ( ! class_exists( 'WP_Importer' ) ) {
@@ -46,7 +46,7 @@ if ( class_exists( 'WP_Importer' ) ) {
 
 		function header( $current_tab ) {
 			if ( ! current_user_can( 'manage_categories' ) ) {
-				wp_die( __( 'Cheatin&#8217; uh?', 'wpcat2tag-importer' ) );
+				wp_die( esc_html__( 'Cheatin&#8217; uh?', 'wpcat2tag-importer' ) );
 			}
 
 			$tabs = array(
@@ -73,7 +73,7 @@ if ( class_exists( 'WP_Importer' ) ) {
 				screen_icon();
 			}
 			?>
-		<h2><?php _e( 'Categories, Tags and Formats Converter', 'wpcat2tag-importer' ); ?></h2>
+		<h2><?php esc_html_e( 'Categories, Tags and Formats Converter', 'wpcat2tag-importer' ); ?></h2>
 		<h3 class="nav-tab-wrapper">
 			<?php
 			foreach ( $tabs as $tab => $info ) :
@@ -120,12 +120,12 @@ if ( class_exists( 'WP_Importer' ) ) {
 
 			if ( $cat_num > 0 ) {
 				echo '<div class="narrow">';
-				echo '<p>' . __( 'Hey there. Here you can selectively convert existing categories to tags. To get started, check the categories you wish to be converted, then click the Convert button.', 'wpcat2tag-importer' ) . '</p>';
-				echo '<p>' . __( 'Keep in mind that if you convert a category with child categories, the children become top-level orphans.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'Hey there. Here you can selectively convert existing categories to tags. To get started, check the categories you wish to be converted, then click the Convert button.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'Keep in mind that if you convert a category with child categories, the children become top-level orphans.', 'wpcat2tag-importer' ) . '</p>';
 				echo '</div>';
 				$this->categories_form();
 			} else {
-				echo '<p>' . __( 'You have no categories to convert!', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'You have no categories to convert!', 'wpcat2tag-importer' ) . '</p>';
 			}
 		}
 
@@ -156,16 +156,16 @@ if ( class_exists( 'WP_Importer' ) ) {
 			echo '</ul>';
 
 			if ( ! empty( $this->hybrids_ids ) ) {
-				echo '<p><a name="note"></a>' . __( '* This category is also a tag. Converting it will add that tag to all posts that are currently in the category.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p><a name="note"></a>' . esc_html__( '* This category is also a tag. Converting it will add that tag to all posts that are currently in the category.', 'wpcat2tag-importer' ) . '</p>';
 			}
 
 			if ( current_theme_supports( 'post-formats' ) ) :
 				$post_formats = get_theme_support( 'post-formats' );
 				if ( is_array( $post_formats[0] ) ) :
 					?>
-<p><?php _e( 'Convert categories to:', 'wpcat2tag-importer' ); ?><br />
-<label><input type="radio" name="convert_to" value="tags" checked="checked" /> <?php _e( 'Tags', 'wpcat2tag-importer' ); ?></label><br />
-<label><input type="radio" name="convert_to" value="format" /> <?php _e( 'Post Format', 'wpcat2tag-importer' ); ?></label>
+<p><?php esc_html_e( 'Convert categories to:', 'wpcat2tag-importer' ); ?><br />
+<label><input type="radio" name="convert_to" value="tags" checked="checked" /> <?php esc_html_e( 'Tags', 'wpcat2tag-importer' ); ?></label><br />
+<label><input type="radio" name="convert_to" value="format" /> <?php esc_html_e( 'Post Format', 'wpcat2tag-importer' ); ?></label>
 	<select name="post_format">
 					<?php foreach ( $post_formats[0] as $format ) : ?>
 		<option value="<?php echo esc_attr( $format ); ?>"><?php echo esc_html( get_post_format_string( $format ) ); ?></option>
@@ -193,12 +193,12 @@ endif;
 
 			if ( $tags_num > 0 ) {
 				echo '<div class="narrow">';
-				echo '<p>' . __( 'Here you can selectively convert existing tags to categories. To get started, check the tags you wish to be converted, then click the Convert button.', 'wpcat2tag-importer' ) . '</p>';
-				echo '<p>' . __( 'The newly created categories will still be associated with the same posts.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'Here you can selectively convert existing tags to categories. To get started, check the tags you wish to be converted, then click the Convert button.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'The newly created categories will still be associated with the same posts.', 'wpcat2tag-importer' ) . '</p>';
 				echo '</div>';
 				$this->tags_form();
 			} else {
-				echo '<p>' . __( 'You have no tags to convert!', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'You have no tags to convert!', 'wpcat2tag-importer' ) . '</p>';
 			}
 		}
 
@@ -220,7 +220,7 @@ endif;
 
 			<?php
 			if ( ! empty( $this->hybrids_ids ) ) {
-				echo '<p><a name="note"></a>' . __( '* This tag is also a category. When converted, all posts associated with the tag will also be in the category.', 'wpcat2tag-importer' ) . '</p>';}
+				echo '<p><a name="note"></a>' . esc_html__( '* This tag is also a category. When converted, all posts associated with the tag will also be in the category.', 'wpcat2tag-importer' ) . '</p>';}
 			?>
 
 			<?php
@@ -228,9 +228,9 @@ endif;
 				$post_formats = get_theme_support( 'post-formats' );
 				if ( is_array( $post_formats[0] ) ) :
 					?>
-<p><?php _e( 'Convert tags to:', 'wpcat2tag-importer' ); ?><br />
-<label><input type="radio" name="convert_to" value="cats" checked="checked" /> <?php _e( 'Categories', 'wpcat2tag-importer' ); ?></label><br />
-<label><input type="radio" name="convert_to" value="format" /> <?php _e( 'Post Format', 'wpcat2tag-importer' ); ?></label>
+<p><?php esc_html_e( 'Convert tags to:', 'wpcat2tag-importer' ); ?><br />
+<label><input type="radio" name="convert_to" value="cats" checked="checked" /> <?php esc_html_e( 'Categories', 'wpcat2tag-importer' ); ?></label><br />
+<label><input type="radio" name="convert_to" value="format" /> <?php esc_html_e( 'Post Format', 'wpcat2tag-importer' ); ?></label>
 	<select name="post_format">
 					<?php foreach ( $post_formats[0] as $format ) : ?>
 		<option value="<?php echo esc_attr( $format ); ?>"><?php echo esc_html( get_post_format_string( $format ) ); ?></option>
@@ -271,15 +271,15 @@ endif;
 				<?php endforeach; ?>
 			</ul>
 
-			<p><?php _e( 'Convert formats to:', 'wpcat2tag-importer' ); ?><br />
-			<label><input type="radio" name="convert_to" value="cat" checked="checked" /> <?php _e( 'Category', 'wpcat2tag-importer' ); ?></label><br />
-			<label><input type="radio" name="convert_to" value="tag" /> <?php _e( 'Tag', 'wpcat2tag-importer' ); ?></label></p>
+			<p><?php esc_html_e( 'Convert formats to:', 'wpcat2tag-importer' ); ?><br />
+			<label><input type="radio" name="convert_to" value="cat" checked="checked" /> <?php esc_html_e( 'Category', 'wpcat2tag-importer' ); ?></label><br />
+			<label><input type="radio" name="convert_to" value="tag" /> <?php esc_html_e( 'Tag', 'wpcat2tag-importer' ); ?></label></p>
 			<input type="text" name="convert_to_slug" value="" />
 			<p class="submit"><input type="submit" name="submit" class="button" value="<?php esc_attr_e( 'Convert Formats', 'wpcat2tag-importer' ); ?>" /></p>
 			</form>
 				<?php
 			} else {
-				echo '<p>' . __( 'You have no posts set to a specific format.', 'wpcat2tag-importer' ) . '</p>';
+				echo '<p>' . esc_html__( 'You have no posts set to a specific format.', 'wpcat2tag-importer' ) . '</p>';
 			}
 		}
 
@@ -310,7 +310,7 @@ endif;
 				$format_id = (int) $format_id;
 				$format    = get_term( $format_id, 'post_format' );
 				if ( ! $format ) {
-					echo '<li>' . sprintf( __( 'Post format #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $format_id ) . "</li>\n";
+					echo '<li>' . sprintf( esc_html__( 'Post format #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $format_id ) . "</li>\n";
 				} else {
 					$slug = substr( $format->slug, 12 );
 					echo '<li>' . sprintf( __( 'Converting format <strong>%s</strong> ... ', 'wpcat2tag-importer' ), get_post_format_string( $slug ) );
@@ -324,7 +324,7 @@ endif;
 						$term_info['term_taxonomy_id']
 					);
 
-					echo __( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
+					echo esc_html__( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
 				}
 			}
 
@@ -388,7 +388,7 @@ endif;
 				$cat_id   = (int) $cat_id;
 				$category = get_term( $cat_id, 'category' );
 				if ( ! $category ) {
-					echo '<li>' . sprintf( __( 'Category #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $cat_id ) . "</li>\n";
+					echo '<li>' . sprintf( esc_html__( 'Category #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $cat_id ) . "</li>\n";
 				} else {
 					echo '<li>' . sprintf( __( 'Converting category <strong>%s</strong> ... ', 'wpcat2tag-importer' ), esc_html( $category->name ) );
 
@@ -432,7 +432,7 @@ endif;
 						);
 					}
 
-					echo __( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
+					echo esc_html__( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
 				}
 			}
 
@@ -470,7 +470,7 @@ endif;
 				$tag_id = (int) $tag_id;
 				$tag    = get_term( $tag_id, 'post_tag' );
 				if ( ! $tag ) {
-					echo '<li>' . sprintf( __( 'Tag #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $tag_id ) . "</li>\n";
+					echo '<li>' . sprintf( esc_html__( 'Tag #%d doesn&#8217;t exist!', 'wpcat2tag-importer' ), $tag_id ) . "</li>\n";
 				} else {
 					echo '<li>' . sprintf( __( 'Converting tag <strong>%s</strong> ... ', 'wpcat2tag-importer' ), esc_html( $tag->name ) );
 
@@ -494,7 +494,7 @@ endif;
 						$term_info['term_taxonomy_id']
 					);
 
-					echo __( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
+					echo esc_html__( 'Converted successfully.', 'wpcat2tag-importer' ) . "</li>\n";
 				}
 			}
 
@@ -527,7 +527,7 @@ endif;
 				if ( is_array( $post_formats ) ) {
 					$post_formats = $post_formats[0];
 					if ( ! in_array( $format, $post_formats ) ) {
-						return new WP_Error( 'invalid_format', sprintf( __( 'Bad post format %s.', 'wpcat2tag-importer' ), esc_html( $format ) ) );
+						return new WP_Error( 'invalid_format', sprintf( esc_html__( 'Bad post format %s.', 'wpcat2tag-importer' ), esc_html( $format ) ) );
 					}
 				}
 			} else {
@@ -544,7 +544,7 @@ endif;
 
 		function init() {
 			if ( ! current_user_can( 'manage_categories' ) ) {
-				wp_die( __( 'Cheatin&#8217; uh?', 'wpcat2tag-importer' ) );
+				wp_die( esc_html__( 'Cheatin&#8217; uh?', 'wpcat2tag-importer' ) );
 			}
 
 			$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'cats';
