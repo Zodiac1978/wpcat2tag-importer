@@ -70,6 +70,7 @@ if ( class_exists( 'WP_Importer' ) ) {
 		<div class="wrap">
 			<?php
 			if ( version_compare( get_bloginfo( 'version' ), '3.8.0', '<' ) ) {
+				// phpcs:ignore WordPress.WP.DeprecatedFunctions.screen_iconFound
 				screen_icon();
 			}
 			?>
@@ -138,7 +139,7 @@ if ( class_exists( 'WP_Importer' ) ) {
 			foreach ( $this->all_categories as $category ) {
 				$category = sanitize_term( $category, 'category', 'display' );
 
-				if ( (int) $category->parent == 0 ) {
+				if ( (int) $category->parent === 0 ) {
 					echo '<li><label><input type="checkbox" name="cats_to_convert[]" value="' . intval( $category->term_id ) . '" /> ' . esc_html( $category->name ) . " ({$category->count})</label>";
 
 					if ( in_array( intval( $category->term_id ), $this->hybrids_ids ) ) {
@@ -210,10 +211,10 @@ endif;
 
 			<?php	foreach ( $this->all_tags as $tag ) { ?>
 	<li><label><input type="checkbox" name="tags_to_convert[]" value="<?php echo intval( $tag->term_id ); ?>" /> <?php echo esc_html( $tag->name ) . ' (' . $tag->count . ')'; ?></label>
-																				 <?php
-																					if ( in_array( intval( $tag->term_id ), $this->hybrids_ids ) ) {
-																						echo ' <a href="#note"> * </a>';}
-																					?>
+																				<?php
+																				if ( in_array( intval( $tag->term_id ), $this->hybrids_ids, true ) ) {
+																					echo ' <a href="#note"> * </a>';}
+																				?>
 	</li>
 		<?php	} ?>
 </ul>
@@ -293,7 +294,7 @@ endif;
 				return;
 			}
 
-			$convert_to = 'tag' == $_POST['convert_to'] ? 'post_tag' : 'category';
+			$convert_to = 'tag' === $_POST['convert_to'] ? 'post_tag' : 'category';
 			if ( ! $term_info = term_exists( $_POST['convert_to_slug'], $convert_to ) ) {
 				$term_info = wp_insert_term( $_POST['convert_to_slug'], $convert_to );
 			}
@@ -403,7 +404,7 @@ endif;
 						}
 					}
 
-					// if this is the default category then leave it in place and just add the new tag/format
+					// If this is the default category then leave it in place and just add the new tag/format.
 					if ( $default == $category->term_id ) {
 						$posts = get_objects_in_term( $category->term_id, 'category' );
 						foreach ( $posts as $post ) {
@@ -420,7 +421,7 @@ endif;
 								'taxonomy' => $convert_to,
 							)
 						);
-						// otherwise just convert it
+						// Otherwise just convert it.
 					} else {
 						$this->_convert_term(
 							array(
@@ -508,16 +509,16 @@ endif;
 		 * The old term will not be deleted if it's the default category or if it's a part
 		 * of any other taxonomies.
 		 *
-		 * @param array $from term_id, taxonomy and term_taxonomy_id of the term+taxonomy pair converting from
-		 * @param int   $to_ttid The term_taxonomy_id of the term+taxonomy pair we are converting to
+		 * @param array $from Term_id, taxonomy and term_taxonomy_id of the term+taxonomy pair converting from.
+		 * @param int   $to_ttid The term_taxonomy_id of the term+taxonomy pair we are converting to.
 		 */
 		function _convert_term( $from, $to_ttid ) {
 			global $wpdb;
 
-			// transfer all the term relationships
+			// Transfer all the term relationships.
 			$wpdb->update( $wpdb->term_relationships, array( 'term_taxonomy_id' => $to_ttid ), array( 'term_taxonomy_id' => $from['term_taxonomy_id'] ) );
 
-			// remove the old term
+			// Remove the old term.
 			wp_delete_term( $from['term_id'], $from['taxonomy'] );
 		}
 
@@ -567,6 +568,9 @@ endif;
 
 } // class_exists( 'WP_Importer' )
 
+/**
+ * Initialize plugin.
+ */
 function wpcat2tag_importer_init() {
 	load_plugin_textdomain( 'wpcat2tag-importer', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 }
