@@ -295,8 +295,8 @@ endif;
 			}
 
 			$convert_to = 'tag' === $_POST['convert_to'] ? 'post_tag' : 'category';
-			if ( ! $term_info = term_exists( $_POST['convert_to_slug'], $convert_to ) ) {
-				$term_info = wp_insert_term( $_POST['convert_to_slug'], $convert_to );
+			if ( ! $term_info = term_exists( wp_unslash( $_POST['convert_to_slug'] ), $convert_to ) ) {
+				$term_info = wp_insert_term( wp_unslash( $_POST['convert_to_slug'] ), $convert_to );
 			}
 
 			if ( is_wp_error( $term_info ) ) {
@@ -307,7 +307,7 @@ endif;
 
 			echo '<ul>';
 
-			foreach ( $_POST['post_formats'] as $format_id ) {
+			foreach ( wp_unslash( $_POST['post_formats'] ) as $format_id ) {
 				$format_id = (int) $format_id;
 				$format    = get_term( $format_id, 'post_format' );
 				if ( ! $format ) {
@@ -385,7 +385,7 @@ endif;
 
 			echo '<ul>';
 
-			foreach ( $_POST['cats_to_convert'] as $cat_id ) {
+			foreach ( wp_unslash( $_POST['cats_to_convert'] ) as $cat_id ) {
 				$cat_id   = (int) $cat_id;
 				$category = get_term( $cat_id, 'category' );
 				if ( ! $category ) {
@@ -467,7 +467,7 @@ endif;
 
 			echo '<ul>';
 
-			foreach ( $_POST['tags_to_convert'] as $tag_id ) {
+			foreach ( wp_unslash( $_POST['tags_to_convert'] ) as $tag_id ) {
 				$tag_id = (int) $tag_id;
 				$tag    = get_term( $tag_id, 'post_tag' );
 				if ( ! $tag ) {
@@ -548,7 +548,7 @@ endif;
 				wp_die( esc_html__( 'Cheatin&#8217; uh?', 'wpcat2tag-importer' ) );
 			}
 
-			$tab = isset( $_GET['tab'] ) ? $_GET['tab'] : 'cats';
+			$tab = isset( $_GET['tab'] ) ? wp_unslash( $_GET['tab'] ) : 'cats';
 			$this->header( $tab );
 
 			if ( 'cats' == $tab ) {
