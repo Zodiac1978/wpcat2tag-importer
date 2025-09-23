@@ -1,7 +1,7 @@
 <?php
 /*
 Plugin Name: Categories to Tags Converter Importer
-Plugin URI: https://wordpress.org/extend/plugins/wpcat2tag-importer/
+Plugin URI: https://wordpress.org/plugins/wpcat2tag-importer/
 Description: Convert existing categories to tags or tags to categories, selectively.
 Author: wordpressdotorg
 Author URI: https://wordpress.org/
